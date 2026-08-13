@@ -440,6 +440,47 @@ public class TM_MSASolution extends AbstractSolution<List<Integer>> {
 
   }
 
+  /**
+   * Viewer-specific serialization.
+   * Keeps FASTA serialization in toString() unchanged.
+   */
+  public String toViewerJavaScript() {
+    AA[][] sequences = decodeToMatrix();
+
+    StringBuilder topologies = new StringBuilder();
+    topologies.append("var topologies = [\n");
+    for (int i = 0; i < variables().size(); i++) {
+      topologies.append("[");
+      for (int j = 0; j < sequences[i].length; j++) {
+        topologies.append("'")
+            .append(sequences[i][j].getType().getAbrev())
+            .append("'");
+        if (j < sequences[i].length - 1) {
+          topologies.append(",");
+        }
+      }
+      topologies.append("]");
+      if (i < variables().size() - 1) {
+        topologies.append(",");
+      }
+      topologies.append("\n");
+    }
+    topologies.append("];\n");
+
+    String fastaRaw = toString();
+    String fastaEscaped = escapeForTemplateLiteral(fastaRaw);
+    String fasta = "var fasta = `" + fastaEscaped + "`;\n";
+
+    return fasta + topologies;
+  }
+
+  private String escapeForTemplateLiteral(String text) {
+    return text.replace("\\", "\\\\")
+        .replace("`", "\\`")
+        .replace("${", "\\${")
+        .replaceAll("(?i)</script", "<\\\\/script");
+  }
+
   /** Write the MultipleSequenceAlignmentSolution in Fasta format */
    public void printSolutionToFasta(String filePath)  {
 

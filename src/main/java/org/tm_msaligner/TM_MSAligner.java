@@ -32,7 +32,7 @@ import java.util.List;
 public class TM_MSAligner extends AbstractAlgorithmRunner {
 
     public static void main(String[] args) throws JMetalException, IOException {
-
+        
         //Parameters
         if (args.length != 7) {
             throw new JMetalException("Wrong number of arguments") ;
@@ -140,7 +140,7 @@ public class TM_MSAligner extends AbstractAlgorithmRunner {
         SolutionListOutput slo = new SolutionListOutput(population);
         slo.printObjectivesToFile(funFile, population);
 
-        String pathLibsJS = "data/libs/";
+        String pathLibsJS = "resources/libs/";
         printMSAToFile(population, "resultsMSA.html",
                             "Pareto Front Solutions of MSA of Transmembrane Proteins for " + problemName + " dataset",
                             outputFolder,"FUN.tsv",
@@ -187,7 +187,7 @@ public class TM_MSAligner extends AbstractAlgorithmRunner {
         for (int i = 0; i < solutionList.size(); i++) {
                 MSAViewerHtmlPage msaHtml = new MSAViewerHtmlPage(
                         "MSASol" + i,
-                        solutionList.get(i).toString(),
+                solutionList.get(i).toViewerJavaScript(),
                         PathOut,
                         "MSASol" + i + ".html",
                         pathLibsJS );

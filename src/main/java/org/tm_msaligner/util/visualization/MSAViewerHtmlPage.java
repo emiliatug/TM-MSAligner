@@ -123,6 +123,7 @@ public class MSAViewerHtmlPage {
         sb.append("var viewer = new MSABrowser({\n");
         sb.append("\tid: 'MSABrowserDemo',\n");
         sb.append("\tmsa: MSAProcessor({\n");
+            sb.append("\ttopologies: topologies,\n");
             sb.append("\tfasta: fasta,\n");
             sb.append("\thasConsensus: false\n");
         sb.append("\t}),\n");

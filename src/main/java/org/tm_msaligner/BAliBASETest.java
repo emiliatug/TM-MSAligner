@@ -165,7 +165,7 @@ public class BAliBASETest extends AbstractAlgorithmRunner {
         for (int i = 0; i < solutionList.size(); i++) {
                 MSAViewerHtmlPage msaHtml = new MSAViewerHtmlPage(
                         "MSASol" + i,
-                        solutionList.get(i).toString(),
+                solutionList.get(i).toViewerJavaScript(),
                         PathOut,
                         "MSASol" + i + ".html",
                         pathLibsJS );
