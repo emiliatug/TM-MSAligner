@@ -7,11 +7,13 @@
 
     function MSAProcessor({
         fasta,
+        topologies = [],
         hasConsensus = false
     }) {
         this.sequenceDetails = [];
         this.processedSequences = [];
         this.fasta = fasta;
+        this.topologies = topologies;
         this.extractLinkFromId = function(sequenceId) {
             var sequenceType = sequenceId.substring(0, 2);
             var link;
@@ -25,7 +27,7 @@
             return link;
         }
 
-        this.loadSeq = function(fasta, topologies) {
+        this.loadSeq = function(fasta) {
             let firstStartPointer, endPointer, currentStartPointer = -1;
             let posSeq=0;
 
@@ -40,8 +42,9 @@
                 this.processedSequences.push(sequence);
                 
                 var topology = [];
-                for (let i = 0; i < this.topologies[posSeq].length; i++) {
-                    topology[i] = this.topologies[posSeq][i];
+                let currentTopology = this.topologies[posSeq] || [];
+                for (let i = 0; i < currentTopology.length; i++) {
+                    topology[i] = currentTopology[i];
                 }
 
 
@@ -65,13 +68,14 @@
                     rawProteinName: sequenceDescription,
                     topology: topology
                 });
+                posSeq++;
 
             } while (currentStartPointer != -1);
 
         }
 
         // Time To Run
-        loadSeq(fasta);
+        this.loadSeq(fasta);
 
         this.addConsensus = function() {
             let consensus_logo = "";
